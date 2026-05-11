@@ -1,0 +1,35 @@
+managed implementation in class zbp_kontrolix_user_i_view unique;
+strict ( 2 );
+
+define behavior for ZUSER_I_VIEW alias User
+persistent table zkontrolix_user
+lock master
+authorization master ( global )
+{
+
+  create;
+  update;
+  delete;
+
+ mapping for zkontrolix_user
+{
+  UserId        = user_id;
+  FirstName     = first_name;
+  LastName      = last_name;
+  Email         = email;
+  Phone         = phone;
+  Password      = password;
+  IsSuper       = is_super;
+  IsSupervisor  = is_supervisor;
+  IsActive      = is_active;
+  CpnyName      = cpny_name;
+  Address       = address;
+  Gstin         = gstin;
+  BankName      = bank_name;
+  AccountNo     = account_no;
+  IfscCode      = ifsc_code;
+  LocalLastChangedAt = local_last_changed_at;
+  LastChangedAt      = last_changed_at;
+  LocalCreatedAt     = local_created_at;
+}
+}

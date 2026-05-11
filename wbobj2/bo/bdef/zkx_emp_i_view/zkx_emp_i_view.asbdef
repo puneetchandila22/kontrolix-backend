@@ -1,0 +1,36 @@
+managed implementation in class zbp_kx_emp_i_view unique;
+strict ( 2 );
+
+define behavior for Zkx_EMP_I_VIEW alias Employee
+persistent table zkx_emp_table
+lock master
+authorization master ( global )
+{
+  field ( readonly ) EmployeeId;
+  create;
+  update;
+  delete;
+
+  mapping for zkx_emp_table
+  {
+    EmployeeId    = employee_id;
+    FirstName     = first_name;
+    LastName      = last_name;
+    Email         = email;
+    Phone         = phone;
+    Password      = password;
+    IsSuper       = is_super;
+    IsSupervisor  = is_supervisor;
+    IsVerified    = is_verified;
+    IsActive      = is_active;
+    RoleId        = role_id;
+    RoleName      = role_name;
+    RoleType      = role_type;
+    CpnyName      = cpny_name;
+    Address       = address;
+    Gstin         = gstin;
+    BankName      = bank_name;
+    AccountNo     = account_no;
+    IfscCode      = ifsc_code;
+  }
+}

@@ -1,0 +1,23 @@
+@EndUserText.label : 'User Sessions Table'
+@AbapCatalog.enhancement.category : #NOT_EXTENSIBLE
+@AbapCatalog.tableCategory : #TRANSPARENT
+@AbapCatalog.deliveryClass : #A
+@AbapCatalog.dataMaintenance : #RESTRICTED
+define table zuser_sessions {
+
+  key mandt          : mandt not null;
+  key token          : abap.char(32) not null;
+  user_id            : abap.char(50);
+  email              : abap.char(100);
+  password           : abap.char(255);
+  first_name         : abap.char(50);
+  last_name          : abap.char(50);
+  is_super           : abap.int1;
+  is_supervisor      : abap.int1;
+  assigned_resources : abap.string(0);
+  assigned_employees : abap.string(0);
+  created            : abap.dats;
+  expires            : abap.dats;
+  is_active          : abap.char(1);
+
+}

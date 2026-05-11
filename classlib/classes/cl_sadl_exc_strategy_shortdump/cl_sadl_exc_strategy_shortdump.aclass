@@ -1,0 +1,19 @@
+CLASS cl_sadl_exc_strategy_shortdump DEFINITION
+  PUBLIC
+  FINAL
+  CREATE PRIVATE
+  GLOBAL FRIENDS cl_sadl_exception_gatekeeper.
+
+  PUBLIC SECTION.
+    INTERFACES if_sadl_exception_handler.
+ENDCLASS.
+
+
+
+CLASS CL_SADL_EXC_STRATEGY_SHORTDUMP IMPLEMENTATION.
+
+
+  METHOD if_sadl_exception_handler~handle.
+    cl_sadl_shortdump=>raise_for_error( cl_sadl_fatal_error=>create_from_exception( ix_any ) ).
+  ENDMETHOD.
+ENDCLASS.

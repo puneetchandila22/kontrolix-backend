@@ -1,0 +1,28 @@
+CLASS lhc_session DEFINITION INHERITING FROM cl_abap_behavior_handler.
+  PRIVATE SECTION.
+    METHODS get_global_authorizations FOR GLOBAL AUTHORIZATION
+      IMPORTING REQUEST requested_authorizations FOR Session RESULT result.
+    METHODS logout FOR MODIFY
+      IMPORTING keys FOR ACTION Session~logout RESULT result.
+ENDCLASS.
+
+CLASS lhc_session IMPLEMENTATION.
+  METHOD get_global_authorizations.
+  ENDMETHOD.
+
+  METHOD logout.
+    LOOP AT keys INTO DATA(key).
+      UPDATE zuser_sessions
+        SET is_active = ' '
+        WHERE token = @key-token.
+
+      APPEND VALUE #(
+        %tky  = key-%tky
+        %param = VALUE #(
+          Token    = key-Token
+          IsActive = ' '
+        )
+      ) TO result.
+    ENDLOOP.
+  ENDMETHOD.
+ENDCLASS.

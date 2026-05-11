@@ -1,0 +1,27 @@
+@EndUserText.label : 'Request Table'
+@AbapCatalog.enhancement.category : #NOT_EXTENSIBLE
+@AbapCatalog.tableCategory : #TRANSPARENT
+@AbapCatalog.deliveryClass : #A
+@AbapCatalog.dataMaintenance : #RESTRICTED
+define table zkx_request {
+
+  key mandt              : mandt not null;
+  key request_id         : abap.char(50) not null;
+  employee_id            : abap.char(50);
+  employee_name          : abap.char(100);
+  employee_email         : abap.char(100);
+  supervisor_id          : abap.char(50);
+  supervisor_name        : abap.char(100);
+  supervisor_email       : abap.char(100);
+  reason                 : abap.char(500);
+  req_type               : abap.char(50);
+  status                 : abap.char(50);
+  sup_approval_status    : abap.char(20);
+  sup_approval_comment   : abap.char(200);
+  sup_approved_at        : abap.char(30);
+  admin_approval_status  : abap.char(20);
+  admin_approval_comment : abap.char(200);
+  admin_approved_at      : abap.char(30);
+  created_at             : abap.char(30);
+
+}

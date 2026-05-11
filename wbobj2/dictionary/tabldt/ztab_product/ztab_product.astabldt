@@ -1,0 +1,18 @@
+@EndUserText.label : 'Product Table'
+@AbapCatalog.enhancement.category : #NOT_EXTENSIBLE
+@AbapCatalog.tableCategory : #TRANSPARENT
+@AbapCatalog.deliveryClass : #A
+@AbapCatalog.dataMaintenance : #RESTRICTED
+define table ztab_product {
+
+  key client       : abap.clnt not null;
+  key product_uuid : sysuuid_x16 not null;
+  product_id       : abap.char(20);
+  name             : abap.char(100) not null;
+  category         : abap.char(20);
+  resource_uuid    : sysuuid_x16;
+  created_by_uuid  : sysuuid_x16;
+  created_at       : timestampl;
+  updated_at       : timestampl;
+
+}

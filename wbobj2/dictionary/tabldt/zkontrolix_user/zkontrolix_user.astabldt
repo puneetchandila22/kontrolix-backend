@@ -1,0 +1,28 @@
+@EndUserText.label : 'User Table'
+@AbapCatalog.enhancement.category : #NOT_EXTENSIBLE
+@AbapCatalog.tableCategory : #TRANSPARENT
+@AbapCatalog.deliveryClass : #A
+@AbapCatalog.dataMaintenance : #RESTRICTED
+define table zkontrolix_user {
+
+  key mandt             : mandt not null;
+  key user_id           : abap.char(50) not null;
+  first_name            : abap.char(50);
+  last_name             : abap.char(50);
+  email                 : abap.char(100);
+  phone                 : abap.char(20);
+  password              : abap.char(255);
+  is_super              : abap.int1;
+  is_supervisor         : abap.int1;
+  is_active             : abap.int1;
+  cpny_name             : abap.char(100);
+  address               : abap.char(200);
+  gstin                 : abap.char(20);
+  bank_name             : abap.char(100);
+  account_no            : abap.char(50);
+  ifsc_code             : abap.char(20);
+  local_last_changed_at : abp_locinst_lastchange_tstmpl;
+  last_changed_at       : abp_lastchange_tstmpl;
+  local_created_at      : abp_locinst_lastchange_tstmpl;
+
+}

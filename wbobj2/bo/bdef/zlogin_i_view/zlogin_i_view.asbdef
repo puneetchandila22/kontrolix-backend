@@ -1,0 +1,34 @@
+managed implementation in class zbp_login_i_view unique;
+strict ( 2 );
+
+define behavior for ZLOGIN_I_VIEW alias Session
+persistent table zuser_sessions
+lock master
+authorization master ( global )
+{
+  field ( readonly ) Token;
+
+  create;
+  update;
+  delete;
+
+  action logout result [1] $self;
+
+  mapping for zuser_sessions
+  {
+    Token        = token;
+    UserId       = user_id;
+    Email        = email;
+    FirstName    = first_name;
+    LastName     = last_name;
+    Password     = password;
+    IsSuper      = is_super;
+    IsSupervisor = is_supervisor;
+
+    AssignedResources = assigned_resources;
+    AssignedEmployees = assigned_employees;
+    Created      = created;
+    Expires      = expires;
+    IsActive     = is_active;
+  }
+}

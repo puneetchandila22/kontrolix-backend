@@ -1,0 +1,28 @@
+@EndUserText.label : 'Supervisor Table'
+@AbapCatalog.enhancement.category : #NOT_EXTENSIBLE
+@AbapCatalog.tableCategory : #TRANSPARENT
+@AbapCatalog.deliveryClass : #A
+@AbapCatalog.dataMaintenance : #RESTRICTED
+define table zkx_sup_table {
+
+  key mandt          : mandt not null;
+  key supervisor_id  : abap.char(20) not null;
+  first_name         : abap.char(50);
+  last_name          : abap.char(50);
+  email              : abap.char(100);
+  phone              : abap.char(20);
+  password           : abap.char(255);
+  is_super           : abap.int1;
+  is_supervisor      : abap.int1;
+  is_verified        : abap.int1;
+  is_active          : abap.int1;
+  assigned_resources : abap.string(0);
+  assigned_employees : abap.string(0);
+  cpny_name          : abap.char(100);
+  address            : abap.char(200);
+  gstin              : abap.char(20);
+  bank_name          : abap.char(100);
+  account_no         : abap.char(50);
+  ifsc_code          : abap.char(20);
+
+}

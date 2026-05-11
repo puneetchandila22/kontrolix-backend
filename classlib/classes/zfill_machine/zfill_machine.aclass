@@ -1,0 +1,70 @@
+CLASS zfill_machine DEFINITION
+  PUBLIC FINAL CREATE PUBLIC.
+
+  PUBLIC SECTION.
+    INTERFACES if_oo_adt_classrun.
+
+ENDCLASS.
+
+CLASS zfill_machine IMPLEMENTATION.
+
+  METHOD if_oo_adt_classrun~main.
+
+    DELETE FROM zmachine_table.
+
+    INSERT zmachine_table FROM TABLE @( VALUE #(
+      ( mandt             = sy-mandt
+        device_id         = 'MACHINE-001'
+        timestamp         = '2026-03-10 16:40:26.0000000 UTC'
+        plc_brand         = 'ABC Industries'
+        plc_model         = 'Injection Molding Machine X200'
+        plc_running       = 0
+        motor_status      = 0
+        production_active = 0
+        temperature       = '44.8'
+        pressure          = '13.8'
+        rpm               = 1450
+        production_count  = 249
+        status            = 'STOPPED'
+        companyname       = 'ABC Industries'
+        plantname         = 'Plant-1'
+        linenumber        = 'Line-01'
+        material_code     = 'MAT-123'
+        part_no           = 'PART-456'
+        machine_brand     = 'Siemens'
+        machine_series    = 'S7-1200'
+        parameters        = '{"TEMPERATURE":44.8,"PRESSURE":13.8,"RPM":1450,"MACHINE_STATUS":"STOPPED","ALARM":"NONE"}'
+      )
+      ( mandt             = sy-mandt
+        device_id         = 'MACHINE-002'
+        timestamp         = '2026-03-10 17:00:00.0000000 UTC'
+        plc_brand         = 'XYZ Corp'
+        plc_model         = 'CNC Machine Y500'
+        plc_running       = 1
+        motor_status      = 1
+        production_active = 1
+        temperature       = '65.2'
+        pressure          = '20.5'
+        rpm               = 2200
+        production_count  = 500
+        status            = 'RUNNING'
+        companyname       = 'XYZ Corp'
+        plantname         = 'Plant-2'
+        linenumber        = 'Line-02'
+        material_code     = 'MAT-456'
+        part_no           = 'PART-789'
+        machine_brand     = 'Fanuc'
+        machine_series    = 'Series 0i'
+        parameters        = '{"TEMPERATURE":65.2,"PRESSURE":20.5,"RPM":2200,"MACHINE_STATUS":"RUNNING","ALARM":"NONE","VOLTAGE":220}'
+      )
+    ) ).
+
+    IF sy-subrc = 0.
+      out->write( '2 Machines added!' ).
+    ELSE.
+      out->write( |Error: { sy-subrc }| ).
+    ENDIF.
+
+  ENDMETHOD.
+
+ENDCLASS.

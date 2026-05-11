@@ -1,0 +1,32 @@
+CLASS zinsert_user DEFINITION
+  PUBLIC FINAL CREATE PUBLIC.
+  PUBLIC SECTION.
+    INTERFACES if_oo_adt_classrun.
+ENDCLASS.
+
+CLASS zinsert_user IMPLEMENTATION.
+  METHOD if_oo_adt_classrun~main.
+
+    DELETE FROM zuser_sessions.
+
+    INSERT zuser_sessions FROM TABLE @( VALUE #(
+
+      ( mandt         = sy-mandt
+        user_id       = 'USR009'
+        first_name    = 'Harsh'
+        last_name     = 'Admin'
+        email         = 'cto@deepnapsoftech.com'
+        password      = 'admin123'
+        is_super      = 0
+        is_supervisor = 1
+        is_active     = 1 )
+    ) ).
+
+    IF sy-subrc = 0.
+      out->write( 'Users inserted with password!' ).
+    ELSE.
+      out->write( |Error: { sy-subrc }| ).
+    ENDIF.
+
+  ENDMETHOD.
+ENDCLASS.

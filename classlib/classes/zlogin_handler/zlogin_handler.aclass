@@ -1,0 +1,153 @@
+CLASS zlogin_handler DEFINITION
+  PUBLIC FINAL CREATE PUBLIC.
+
+  PUBLIC SECTION.
+    INTERFACES if_oo_adt_classrun.
+
+    CLASS-METHODS do_login
+      IMPORTING
+        iv_email    TYPE string
+        iv_password TYPE string
+      RETURNING
+        VALUE(rv_result) TYPE string.
+
+ENDCLASS.
+
+CLASS zlogin_handler IMPLEMENTATION.
+
+  METHOD if_oo_adt_classrun~main.
+    DATA(lv_result) = do_login(
+      iv_email    = 'ravi@gmail.com'
+      iv_password = 'ravi123'
+    ).
+    out->write( lv_result ).
+  ENDMETHOD.
+
+  METHOD do_login.
+    DATA ls_user      TYPE zkontrolix_user.
+    DATA ls_sup       TYPE zkx_sup_table.
+    DATA ls_session   TYPE zuser_sessions.
+    DATA lv_token     TYPE string.
+    DATA lv_uuid      TYPE sysuuid_c32.
+    DATA lv_user_id   TYPE string.
+    DATA lv_email     TYPE string.
+    DATA lv_firstname TYPE string.
+    DATA lv_lastname  TYPE string.
+    DATA lv_issuper   TYPE string.
+    DATA lv_issup     TYPE string.
+    DATA lv_user      TYPE string.
+    DATA lv_role      TYPE string.
+    DATA lv_assignedresources TYPE string.
+    DATA lv_assignedemployees TYPE string.
+
+    " Step 1 - zkontrolix_user check karo
+    SELECT SINGLE *
+      FROM zkontrolix_user
+      WHERE email    = @iv_email
+        AND password = @iv_password
+        AND is_active = 1
+      INTO @ls_user.
+
+    IF sy-subrc = 0.
+      lv_user_id            = ls_user-user_id.
+      lv_email              = ls_user-email.
+      lv_firstname          = ls_user-first_name.
+      lv_lastname           = ls_user-last_name.
+      lv_issuper            = ls_user-is_super.
+      lv_issup              = ls_user-is_supervisor.
+      " zkontrolix_user mein assigned_resources/employees nahi hain
+      " toh empty array denge — ye fields sirf zkx_sup_table mein hain
+      lv_assignedresources  = '[]'.
+      lv_assignedemployees  = '[]'.
+      lv_role               = COND #(
+        WHEN ls_user-is_super      = 1 THEN 'admin'
+        WHEN ls_user-is_supervisor = 1 THEN 'supervisor'
+        ELSE 'employee'
+      ).
+
+    ELSE.
+      " Step 2 - zkx_sup_table check karo
+      SELECT SINGLE *
+        FROM zkx_sup_table
+        WHERE email    = @iv_email
+          AND password = @iv_password
+          AND is_active = 1
+        INTO @ls_sup.
+
+      IF sy-subrc = 0.
+        lv_user_id   = ls_sup-supervisor_id.
+        lv_email     = ls_sup-email.
+        lv_firstname = ls_sup-first_name.
+        lv_lastname  = ls_sup-last_name.
+        lv_issuper   = '0'.
+        lv_issup     = '1'.
+        lv_role      = 'supervisor'.
+
+        " ── Seedha supervisor ki row se uthao — koi extra SELECT nahi ───────
+        lv_assignedresources = COND #(
+          WHEN ls_sup-assigned_resources IS INITIAL THEN '[]'
+          ELSE ls_sup-assigned_resources
+        ).
+        lv_assignedemployees = COND #(
+          WHEN ls_sup-assigned_employees IS INITIAL THEN '[]'
+          ELSE ls_sup-assigned_employees
+        ).
+
+      ELSE.
+        rv_result = '{"success":false,"message":"Invalid credentials","token":null}'.
+        RETURN.
+      ENDIF.
+    ENDIF.
+
+    " Purane sessions expire karo
+    UPDATE zuser_sessions
+      SET is_active = ' '
+      WHERE email = @lv_email.
+
+    " Naya token banao
+    TRY.
+        lv_uuid  = cl_system_uuid=>create_uuid_c32_static( ).
+        lv_token = lv_uuid.
+      CATCH cx_uuid_error.
+        rv_result = '{"success":false,"message":"Token generation failed"}'.
+        RETURN.
+    ENDTRY.
+
+    " Session save karo
+    ls_session-mandt              = sy-mandt.
+    ls_session-token              = lv_token(32).
+    ls_session-user_id            = lv_user_id.
+    ls_session-email              = lv_email.
+    ls_session-first_name         = lv_firstname.
+    ls_session-last_name          = lv_lastname.
+    ls_session-is_super           = COND #( WHEN lv_issuper = '1' THEN 1 ELSE 0 ).
+    ls_session-is_supervisor      = COND #( WHEN lv_issup   = '1' THEN 1 ELSE 0 ).
+    ls_session-assigned_resources = lv_assignedresources.
+    ls_session-assigned_employees = lv_assignedemployees.
+    ls_session-created            = cl_abap_context_info=>get_system_date( ).
+    ls_session-expires            = cl_abap_context_info=>get_system_date( ) + 1.
+    ls_session-is_active          = 'X'.
+
+    INSERT zuser_sessions FROM @ls_session.
+    COMMIT WORK.
+
+    " User JSON
+    lv_user = |\{"userId":"{ lv_user_id }",| &&
+              |"email":"{ lv_email }",| &&
+              |"firstName":"{ lv_firstname }",| &&
+              |"lastName":"{ lv_lastname }",| &&
+              |"isSuper":{ lv_issuper },| &&
+              |"isSupervisor":{ lv_issup },| &&
+              |"role":"{ lv_role }"\}|.
+
+    " Final Response
+    rv_result = |\{"success":true,| &&
+                |"message":"Logged in successfully",| &&
+                |"token":"{ lv_token }",| &&
+                |"user":{ lv_user },| &&
+                |"assignedResources":{ lv_assignedresources },| &&
+                |"assignedEmployees":{ lv_assignedemployees }\}|.
+
+  ENDMETHOD.
+
+ENDCLASS.

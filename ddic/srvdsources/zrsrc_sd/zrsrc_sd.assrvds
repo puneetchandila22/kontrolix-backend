@@ -1,0 +1,4 @@
+@EndUserText.label: 'Kontrolix Main Service'
+define service Zrsrc_SD {
+  expose ZKX_SUP_I_VIEW as Supervisor;
+}

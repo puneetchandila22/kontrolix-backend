@@ -1,0 +1,42 @@
+CLASS ltc DEFINITION FINAL FOR TESTING
+  DURATION SHORT
+  RISK LEVEL HARMLESS.
+
+  PRIVATE SECTION.
+    CLASS-METHODS class_setup.
+    CLASS-METHODS class_teardown.
+    METHODS shortdump_strategy FOR TESTING RAISING cx_static_check.
+ENDCLASS.
+
+
+
+CLASS cl_sadl_exc_strategy_shortdump DEFINITION LOCAL FRIENDS ltc.
+
+CLASS ltc IMPLEMENTATION.
+
+  METHOD shortdump_strategy.
+    DATA(any_exception) = NEW tx_sadl_aunit_no_check( ).
+    DATA(cut) = NEW cl_sadl_exc_strategy_shortdump( ).
+    DATA(lv_caught_dump) = abap_false.
+    TRY.
+          cut->if_sadl_exception_handler~handle( any_exception ).
+        CATCH BEFORE UNWIND cx_sadl_shortdump INTO DATA(lx_act).
+          th_sadl_assert=>assert_exception_in_previous( EXPORTING act_exception       = lx_act
+                                                                  exp_exception_class = NEW tx_sadl_aunit_no_check( )
+                                                        IMPORTING matched_exception   = DATA(lx_inner) ).
+          cl_abap_unit_assert=>assert_equals( act = lx_inner exp = any_exception ).
+          lv_caught_dump = abap_true.
+          RESUME. "for coverage
+    ENDTRY.
+    cl_abap_unit_assert=>assert_true( lv_caught_dump ).
+  ENDMETHOD.
+
+  METHOD class_setup.
+    cl_sadl_aunit_friend=>throw_exc_instead_of_sadl_dump( abap_true ).
+  ENDMETHOD.
+
+  METHOD class_teardown.
+    cl_sadl_aunit_friend=>throw_exc_instead_of_sadl_dump( abap_false ).
+  ENDMETHOD.
+
+ENDCLASS.

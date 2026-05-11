@@ -1,0 +1,58 @@
+
+CLASS zhttp_login_handler DEFINITION
+  PUBLIC FINAL CREATE PUBLIC.
+
+  PUBLIC SECTION.
+    INTERFACES if_http_service_extension.
+
+  ALIASES handle_request
+    FOR if_http_service_extension~handle_request.
+
+ENDCLASS.
+
+CLASS zhttp_login_handler IMPLEMENTATION.
+
+  METHOD handle_request.
+
+    DATA lv_body     TYPE string.
+    DATA lv_email    TYPE string.
+    DATA lv_password TYPE string.
+    DATA lv_result   TYPE string.
+
+    " Request body lo
+    lv_body = request->get_text( ).
+
+    " Email parse karo
+    FIND REGEX '"[Ee]mail"\s*:\s*"([^"]+)"'
+      IN lv_body
+      SUBMATCHES lv_email.
+
+    " Password parse karo
+    FIND REGEX '"[Pp]assword"\s*:\s*"([^"]+)"'
+      IN lv_body
+      SUBMATCHES lv_password.
+
+    " Login karo
+    lv_result = zlogin_handler=>do_login(
+      iv_email    = lv_email
+      iv_password = lv_password
+    ).
+
+    " CORS
+    response->set_header_field(
+      i_name  = 'Access-Control-Allow-Origin'
+      i_value = '*'
+    ).
+
+    " Response
+    response->set_status( 200 ).
+    response->set_header_field(
+      i_name  = 'Content-Type'
+      i_value = 'application/json'
+    ).
+    response->set_text( lv_result ).
+
+  ENDMETHOD.
+
+ENDCLASS.
+

@@ -1,0 +1,6 @@
+@EndUserText.label: 'Kontrolix Main Service'
+define service ZKONTROLIX_SD {
+  expose ZRESOURCE_I_VIEW as Resource;
+  expose ZKX_SUP_I_VIEW   as Supervisor;
+  expose ZUSER_I_VIEW     as User;
+}

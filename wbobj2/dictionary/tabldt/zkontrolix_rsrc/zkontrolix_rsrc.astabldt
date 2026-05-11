@@ -1,0 +1,15 @@
+@EndUserText.label : 'Resource Table'
+@AbapCatalog.enhancement.category : #NOT_EXTENSIBLE
+@AbapCatalog.tableCategory : #TRANSPARENT
+@AbapCatalog.deliveryClass : #A
+@AbapCatalog.dataMaintenance : #RESTRICTED
+define table zkontrolix_rsrc {
+
+  key mandt       : mandt not null;
+  key resource_id : abap.char(50) not null;
+  res_name        : abap.char(100);
+  res_type        : abap.char(50);
+  specification   : abap.char(200);
+  custom_id       : abap.char(50);
+
+}

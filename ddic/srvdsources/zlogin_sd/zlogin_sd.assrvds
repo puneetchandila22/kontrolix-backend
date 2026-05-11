@@ -1,0 +1,4 @@
+@EndUserText.label: 'Login Service'
+define service ZLOGIN_SD {
+  expose ZLOGIN_I_VIEW as Session;
+}

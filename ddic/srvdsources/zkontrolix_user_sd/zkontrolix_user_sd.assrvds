@@ -1,0 +1,4 @@
+@EndUserText.label: 'User Service'
+define service ZKONTROLIX_USER_SD {
+  expose ZUSER_I_VIEW as User;
+}

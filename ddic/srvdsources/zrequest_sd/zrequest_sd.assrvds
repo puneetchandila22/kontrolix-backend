@@ -1,0 +1,4 @@
+@EndUserText.label: 'Request Service'
+define service ZREQUEST_SD {
+  expose ZKX_I_VIEW as Request;
+}

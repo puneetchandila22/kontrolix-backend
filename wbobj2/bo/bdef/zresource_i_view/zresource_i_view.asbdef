@@ -1,0 +1,21 @@
+managed implementation in class zbp_resource_i_view unique;
+strict ( 2 );
+
+define behavior for ZRESOURCE_I_VIEW alias Resource
+persistent table zkontrolix_rsrc
+lock master
+authorization master ( global )
+{
+  create;
+  update;
+  delete;
+
+  mapping for zkontrolix_rsrc
+  {
+    ResourceId    = resource_id;
+    ResName       = res_name;
+    ResType       = res_type;
+    Specification = specification;
+    CustomId      = custom_id;
+  }
+}

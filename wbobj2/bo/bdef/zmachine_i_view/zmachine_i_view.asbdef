@@ -1,0 +1,38 @@
+managed implementation in class zbp_machine_i_view unique;
+strict ( 2 );
+
+define behavior for ZMACHINE_I_VIEW alias Machine
+persistent table zmachine_table
+lock master
+authorization master ( global )
+etag master LocalLastChangedAt
+{
+  create;
+  update;
+  delete;
+
+  mapping for zmachine_table
+  {
+    DeviceId          = device_id;
+    Timestamp         = timestamp;
+    StartTime         = start_time;
+    StopTime          = stop_time;
+    PlcBrand          = plc_brand;
+    PlcModel          = plc_model;
+    PlcRunning        = plc_running;
+    MotorStatus       = motor_status;
+    ProductionCount   = production_count;
+    Status            = status;
+    Companyname       = companyname;
+    Plantname         = plantname;
+    Linenumber        = linenumber;
+    MaterialCode      = material_code;
+    PartNo            = part_no;
+    MachineBrand      = machine_brand;
+    MachineSeries     = machine_series;
+    Parameters        = parameters;
+    LocalLastChangedAt = local_last_changed_at;
+    LastChangedAt     = last_changed_at;
+    LocalCreatedAt    = local_created_at;
+  }
+}

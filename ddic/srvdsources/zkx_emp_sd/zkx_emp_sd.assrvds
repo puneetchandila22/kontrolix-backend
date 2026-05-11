@@ -1,0 +1,5 @@
+@EndUserText.label: 'Employee Supervisor Service'
+define service ZKX_EMP_SD {
+  expose ZKX_EMP_I_VIEW as Employee;
+  expose ZKX_SUP_I_VIEW as Supervisor;
+}

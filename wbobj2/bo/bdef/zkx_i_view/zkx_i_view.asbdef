@@ -1,0 +1,33 @@
+managed implementation in class zbp_request_i_view unique;
+strict ( 2 );
+
+define behavior for ZKX_I_VIEW alias Request
+persistent table zkx_request
+lock master
+authorization master ( global )
+{
+  create;
+  update;
+  delete;
+
+  mapping for zkx_request
+  {
+    RequestId            = request_id;
+    EmployeeId           = employee_id;
+    EmployeeName         = employee_name;
+    EmployeeEmail        = employee_email;
+    SupervisorId         = supervisor_id;
+    SupervisorName       = supervisor_name;
+    SupervisorEmail      = supervisor_email;
+    Reason               = reason;
+    ReqType              = req_type;
+    Status               = status;
+    SupApprovalStatus    = sup_approval_status;
+    SupApprovalComment   = sup_approval_comment;
+    SupApprovedAt        = sup_approved_at;
+    AdminApprovalStatus  = admin_approval_status;
+    AdminApprovalComment = admin_approval_comment;
+    AdminApprovedAt      = admin_approved_at;
+    CreatedAt            = created_at;
+  }
+}

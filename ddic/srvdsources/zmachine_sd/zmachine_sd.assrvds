@@ -1,0 +1,5 @@
+@EndUserText.label: 'Machine OData Service'
+define service ZMACHINE_SD {
+  expose ZMACHINE_I_VIEW as Machine;
+}
+

@@ -1,0 +1,44 @@
+CLASS zcheck_user DEFINITION
+  PUBLIC FINAL CREATE PUBLIC.
+  PUBLIC SECTION.
+    INTERFACES if_oo_adt_classrun.
+ENDCLASS.
+
+CLASS zcheck_user IMPLEMENTATION.
+  METHOD if_oo_adt_classrun~main.
+
+    " Empty UserId wala record delete karo
+    DELETE FROM zkontrolix_user
+      WHERE user_id = ''.
+
+    IF sy-subrc = 0.
+      out->write( 'Empty UserId deleted!' ).
+    ELSE.
+      out->write( 'Nothing deleted' ).
+    ENDIF.
+
+  ENDMETHOD.
+ENDCLASS.
+
+
+*CLASS zcheck_user DEFINITION
+*  PUBLIC FINAL CREATE PUBLIC.
+*  PUBLIC SECTION.
+*    INTERFACES if_oo_adt_classrun.
+*ENDCLASS.
+*
+*CLASS zcheck_user IMPLEMENTATION.
+*  METHOD if_oo_adt_classrun~main.
+*
+*    SELECT user_id, email, is_super, is_supervisor
+*      FROM zkontrolix_user
+*      INTO TABLE @DATA(lt_users).
+*
+*    LOOP AT lt_users INTO DATA(ls_user).
+*      out->write( |UserId: { ls_user-user_id } | &&
+*                  |Email: { ls_user-email } | &&
+*                  |IsSuper: { ls_user-is_super }| ).
+*    ENDLOOP.
+*
+*  ENDMETHOD.
+*ENDCLASS.

@@ -1,0 +1,31 @@
+@EndUserText.label : 'Machine Data Table'
+@AbapCatalog.enhancement.category : #NOT_EXTENSIBLE
+@AbapCatalog.tableCategory : #TRANSPARENT
+@AbapCatalog.deliveryClass : #A
+@AbapCatalog.dataMaintenance : #RESTRICTED
+define table zmachine_table {
+
+  key mandt             : mandt not null;
+  key device_id         : abap.char(50) not null;
+  key timestamp         : abap.char(30) not null;
+  start_time            : abap.char(30) not null;
+  stop_time             : abap.char(30) not null;
+  plc_brand             : abap.char(100);
+  plc_model             : abap.char(100);
+  plc_running           : abap.int1;
+  motor_status          : abap.int1;
+  production_count      : abap.int4;
+  status                : abap.char(20);
+  companyname           : abap.char(100);
+  plantname             : abap.char(50);
+  linenumber            : abap.char(20);
+  material_code         : abap.char(50);
+  part_no               : abap.char(50);
+  machine_brand         : abap.char(50);
+  machine_series        : abap.char(50);
+  parameters            : abap.string(0);
+  local_last_changed_at : abp_locinst_lastchange_tstmpl;
+  last_changed_at       : abp_lastchange_tstmpl;
+  local_created_at      : abp_locinst_lastchange_tstmpl;
+
+}

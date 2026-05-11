@@ -1,0 +1,29 @@
+@EndUserText.label : 'Employee Table'
+@AbapCatalog.enhancement.category : #NOT_EXTENSIBLE
+@AbapCatalog.tableCategory : #TRANSPARENT
+@AbapCatalog.deliveryClass : #A
+@AbapCatalog.dataMaintenance : #RESTRICTED
+define table zkx_emp_table {
+
+  key mandt       : mandt not null;
+  key employee_id : abap.char(36) not null;
+  first_name      : abap.char(50);
+  last_name       : abap.char(50);
+  email           : abap.char(100);
+  phone           : abap.char(20);
+  password        : abap.char(255);
+  is_super        : abap.int1;
+  is_supervisor   : abap.int1;
+  is_verified     : abap.int1;
+  is_active       : abap.int1;
+  role_id         : abap.char(50);
+  role_name       : abap.char(100);
+  role_type       : abap.char(50);
+  cpny_name       : abap.char(100);
+  address         : abap.char(200);
+  gstin           : abap.char(20);
+  bank_name       : abap.char(100);
+  account_no      : abap.char(50);
+  ifsc_code       : abap.char(20);
+
+}
